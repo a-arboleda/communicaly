@@ -19,10 +19,14 @@ export default function Home() {
       <section className="grid items-center gap-10 border-t border-[#d9dfdf] py-14 md:grid-cols-[1.1fr_1fr] md:gap-14 md:py-24" aria-labelledby="home-title">
         <div>
           <h1 id="home-title" className="text-[clamp(2.7rem,5.6vw,4.6rem)] font-semibold leading-[1] tracking-[-0.06em]">Be your own English speaking coach.</h1>
-          <p className="mt-6 font-mono text-sm tracking-widest text-[#2852d6]">NOTICE <span aria-hidden="true">→</span> CHOOSE <span aria-hidden="true">→</span> CHECK</p>
-          <p className="mt-3 max-w-md text-lg leading-relaxed text-slate-600">Record a short answer to an everyday story. Notice one thing, choose one change, and check it on your next take.</p>
+          <p className="mt-6 flex flex-wrap gap-x-2 font-mono text-sm tracking-widest text-[#2852d6]">
+            {["INPUT", "RECALL", "SPEAKING PRACTICE", "FEEDBACK"].map((name, i) => (
+              <span key={name} className="whitespace-nowrap">{i > 0 && <span aria-hidden="true">→ </span>}{name}</span>
+            ))}
+          </p>
+          <p className="mt-3 max-w-md text-lg leading-relaxed text-slate-600">Listen to a real conversation, recall what you heard, answer out loud, and review how you sounded.</p>
           <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
-            <Link className="inline-flex items-center gap-4 rounded-lg bg-[#2852d6] px-5 py-3 font-semibold text-white transition-colors hover:bg-blue-800" href={featured.href}>Coach yourself with today’s story <span aria-hidden="true">↗</span></Link>
+            <Link className="inline-flex items-center gap-4 rounded-lg bg-[#2852d6] px-5 py-3 font-semibold text-white transition-colors hover:bg-blue-800" href={featured.href}>Start today’s practice <span aria-hidden="true">↗</span></Link>
             <a className="font-medium text-[#2852d6] hover:underline" href="#method-title">See how it works ↓</a>
           </div>
         </div>
