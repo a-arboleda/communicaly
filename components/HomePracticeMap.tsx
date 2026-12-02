@@ -4,30 +4,31 @@ import { useState } from "react"
 
 const R = 36 // ring radius, % of the circle box
 
+// The same four steps run through every practice on the site: Today, the episodes and the videos.
 const steps = [
   {
-    name: "Input",
-    cue: "What do real speakers say?",
-    why: "Real conversations show you how people actually talk. Spotting a couple of useful expressions gives you something concrete to learn, instead of a long list you’ll forget.",
-    action: "Listen to a short part of I Finally Did My Laundry. Pick out 2 interesting expressions, like “put off,” and notice how the speaker uses them.",
+    name: "Listen",
+    cue: "What does a real speaker think?",
+    why: "A short, real story gives you something to react to, plus the words people actually use. You can’t say what you think about nothing.",
+    action: "Play today’s audio once, all the way through. Notice the speaker’s opinion, and one expression you’d like to borrow.",
   },
   {
-    name: "Recall",
-    cue: "Can I remember it without looking?",
-    why: "Pulling a word out of memory is what makes it stick. Rereading feels easy, but remembering on your own is what you’ll need when you speak.",
-    action: "Without looking at your notes, write down the 2 expressions. Then make your own example for each one about your life, like “I always put off answering emails.”",
+    name: "Decide",
+    cue: "Where do I stand, and how will I build it?",
+    why: "Most answers fall apart because we start talking before we know our point. Ten seconds of deciding saves a minute of wandering.",
+    action: "Agree, disagree or “it depends”. Then pick the shape: PREP for an opinion (point, reason, example, point), or What / So What / Now What for a story.",
   },
   {
-    name: "Speaking practice",
-    cue: "Can I use it out loud?",
-    why: "Knowing a word and saying it in a real answer are different skills. Speaking builds your own sentences, in real time, the way a conversation needs.",
-    action: "Answer an open question out loud or record yourself: “What’s something you keep putting off, and why?” Try to use both expressions.",
+    name: "Say it",
+    cue: "Can I say it out loud, in one go?",
+    why: "Knowing what you think and saying it in English, in real time, are different skills. Only speaking trains the second one.",
+    action: "Record one answer, up to a minute. Don’t stop to fix mistakes: finish the thought.",
   },
   {
-    name: "Feedback",
-    cue: "How did I sound?",
-    why: "Good communication means the other person gets your message, and you feel confident saying it. Listening back shows you how you really come across.",
-    action: "Play your answer back and ask yourself three questions: Would the other person understand me? Did I sound natural? Did I sound confident? Choose one thing to improve next time.",
+    name: "Check & try again",
+    cue: "Was it easy to follow?",
+    why: "Listening back shows you how you really come across. Changing one thing, then trying again, is where the progress happens.",
+    action: "Notice where each piece showed up, choose one thing to change, and record again. Then pick another story whenever you like.",
   },
 ] as const
 
@@ -40,9 +41,9 @@ export default function HomePracticeMap() {
   return (
     <section aria-labelledby="method-title" className="border-t border-slate-200 py-10 sm:py-14">
       <h2 id="method-title" className="scroll-mt-28 text-4xl font-semibold tracking-[-0.05em]">How to coach yourself</h2>
-      <p className="mt-2 max-w-2xl text-slate-600">Become an active learner: listen, notice patterns, recall what you learned, build your own answers, get feedback and use it again. Four steps. No teacher needed.</p>
+      <p className="mt-2 max-w-2xl text-slate-600">Every practice here follows the same four steps: today’s topic, the story episodes and the videos. About five minutes a day. No teacher needed.</p>
       <div className="mx-auto mb-14 mt-6 w-full max-w-[440px]">
-        <div className="relative aspect-square" role="group" aria-label="Explore the four active learning steps" onPointerLeave={() => setHovered(null)}>
+        <div className="relative aspect-square" role="group" aria-label="Explore the four practice steps" onPointerLeave={() => setHovered(null)}>
           <svg aria-hidden="true" viewBox="0 0 100 100" className="absolute inset-0 size-full text-[#2852d6]" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round">
             <circle cx="50" cy="50" r={R} strokeWidth="0.5" className="text-blue-200" stroke="currentColor" />
             {[45, 135, 225, 315].map(deg => {

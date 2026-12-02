@@ -2,11 +2,15 @@
 
 import { useEffect, useEffectEvent, useRef, useState } from "react"
 
-export default function RecordingTranscription({ dataUrl, transcript, autoStart = false, onTranscribed }: {
+export type TimedChunk = { text: string; start: number; end: number | null }
+
+export default function RecordingTranscription({ dataUrl, transcript, autoStart = false, withTimestamps = false, onTranscribed }: {
   dataUrl: string
   autoStart?: boolean
   transcript?: string
-  onTranscribed: (text: string) => void
+  /** Also return phrase-level timings for the transcript. */
+  withTimestamps?: boolean
+  onTranscribed: (text: string, chunks?: TimedChunk[]) => void
 }) {
   const [busy, setBusy] = useState(false)
   const [status, setStatus] = useState("")
@@ -53,12 +57,12 @@ export default function RecordingTranscription({ dataUrl, transcript, autoStart 
       const instance = new Worker(new URL("../utils/transcription.worker.ts", import.meta.url), { type: "module" })
       worker.current = instance
       const finish = () => { instance.terminate(); worker.current = null; setBusy(false) }
-      instance.onmessage = (event: MessageEvent<{ type: string; message?: string; text?: string }>) => {
+      instance.onmessage = (event: MessageEvent<{ type: string; message?: string; text?: string; chunks?: TimedChunk[] }>) => {
         if (currentRun !== run.current) return
-        const { type, message, text } = event.data
+        const { type, message, text, chunks } = event.data
         if (type === "status") { setStatus(message || "Transcribing…"); return }
         if (type === "result" && text?.trim()) {
-          onTranscribed(text.trim())
+          onTranscribed(text.trim(), chunks)
           setStatus("Text added below.")
         } else setStatus(message || "No words were detected. Try another recording.")
         finish()
@@ -68,7 +72,7 @@ export default function RecordingTranscription({ dataUrl, transcript, autoStart 
         setStatus("Transcription could not start in this browser. Try again in an updated browser, or type your response below.")
         finish()
       }
-      instance.postMessage({ audio }, [audio.buffer])
+      instance.postMessage({ audio, timestamps: withTimestamps }, [audio.buffer])
     } catch (error) {
       if (currentRun !== run.current) return
       setStatus(error instanceof Error ? error.message : "Could not read this recording. You can type your response below.")

@@ -56,7 +56,7 @@ export default function VideoSeriesCard({ series, defaultOpen = false }: { serie
   const released = series.episodes.filter(e => e.released)
   const cover = series.episodes.find(e => e.thumbnail)?.thumbnail
 
-  // Open automatically when the link points at this series or one of its episodes (/videos#coach, /videos#coach-ep-01)
+  // Open automatically when the link points at this series or one of its episodes (/tools#coach, /tools#coach-ep-01)
   useEffect(() => {
     function fromHash() {
       const id = decodeURIComponent(window.location.hash.slice(1))

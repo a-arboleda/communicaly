@@ -58,8 +58,8 @@ export function DailyThinkReadyPrompt() {
         You’ve given your thinking space. Now you can turn it into clear, confident sentences.
       </p>
       <div className="mt-4 flex justify-center">
-        <Link href="/practice-lab" className="btn btn-primary">
-          Continue in Practice Lab →
+        <Link href="/tools/phrasal-verbs" className="btn btn-primary">
+          Practise phrasal verbs →
         </Link>
       </div>
     </section>

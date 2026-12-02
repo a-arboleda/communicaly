@@ -1,7 +1,7 @@
-// Everything from the Communicaly YouTube channel shown on /videos.
+// Everything from the Communicaly YouTube channel shown on /tools.
 // Add a series: append an object to `videoSeries`. Publish an episode: set `released: true`,
 // its `youtubeId` (the part after watch?v=) and, if it has one, its `pdf`.
-// Links: the series is /videos#<slug>, an episode is /videos#<slug>-ep-01.
+// Links: the series is /tools#<slug>, an episode is /tools#<slug>-ep-01.
 
 export type CoachStep = "Notice" | "Choose" | "Check" | "All three"
 

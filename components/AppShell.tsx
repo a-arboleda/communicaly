@@ -7,7 +7,8 @@ import Footer from "@/components/Footer"
 
 export default function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname()
-  const isHome = pathname === "/"
+  if (pathname.startsWith("/prototype")) return <main>{children}</main>
+  const isHome = ["/", "/pricing", "/terms", "/privacy", "/refunds"].includes(pathname) || pathname.startsWith("/today")
 
   return (
     <>

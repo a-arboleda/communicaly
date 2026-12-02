@@ -9,6 +9,7 @@ import Details from "@/components/Details"
 import { displayTitle } from "@/utils/format"
 import { getTranscript } from "@/utils/transcripts"
 import { getAllEpisodes, getEpisode } from "@/utils/episodes"
+import { frameworkPlans, topicBySlug } from "@/data/today"
 
 type YouTubeLinks = {
   startHref?: string
@@ -42,6 +43,8 @@ export default async function EpisodePage({ params }: { params: Promise<{ slug: 
   const tag = frontmatter.tags?.[0]?.replace(/-/g, " ")
   const topic = frontmatter.layout === "conversation-cards" || !tag ? "Everyday life" : tag[0].toUpperCase() + tag.slice(1)
 
+  const daily = topicBySlug(slug)
+
   return (
     <article className="mx-auto max-w-4xl space-y-6 rounded-3xl border border-stone-200 bg-white p-4 text-stone-900 sm:p-7">
       <header className="space-y-4">
@@ -52,6 +55,15 @@ export default async function EpisodePage({ params }: { params: Promise<{ slug: 
         <h1 className="text-3xl font-semibold tracking-tight">{displayTitle(frontmatter.title)}</h1>
         <EpisodeHero slug={slug} imageUrl={frontmatter.imageUrl} imageAlt={frontmatter.imageAlt} />
         <p className="text-stone-600">{frontmatter.excerpt}</p>
+        {daily && (
+          <Link href={`/today/${daily.slug}`} className="group flex flex-col gap-1 rounded-2xl bg-[#eff3ff] p-4 text-[#162852] transition-colors hover:bg-[#e3eaff] sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+            <span>
+              <span className="block font-mono text-xs tracking-widest text-[#2852d6]">QUICK PRACTICE · {frameworkPlans[daily.framework].name.toUpperCase()}</span>
+              <span className="mt-1 block font-medium">“{daily.question}”</span>
+            </span>
+            <span className="shrink-0 text-sm font-semibold text-[#2852d6]">Listen, decide, say it, check it <span aria-hidden="true" className="inline-block transition-transform group-hover:translate-x-0.5">→</span></span>
+          </Link>
+        )}
       </header>
       <section id="listen" className="scroll-mt-28" aria-labelledby="listen-title">
         <h2 id="listen-title" className="text-xl font-semibold">Listen to the story</h2>

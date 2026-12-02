@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect, useMemo, useState } from "react"
+import Link from "next/link"
 import { useSearchParams } from "next/navigation"
 
 type Question = {
@@ -4815,7 +4816,8 @@ export default function PracticeLabPage() {
   return (
     <div className="signal-page min-h-screen space-y-8">
       <header className="space-y-3">
-        <h1>Practice Lab</h1>
+        <Link href="/tools#phrasal-verbs" className="text-sm font-medium text-[#2852d6] hover:underline">← Tools</Link>
+        <h1>Phrasal Verbs Practice</h1>
         <p className="max-w-xl text-lg text-slate-600">Practice everyday phrasal verbs. Choose a category, then fill in the blanks.</p>
       </header>
 

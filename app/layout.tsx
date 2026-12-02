@@ -7,11 +7,11 @@ import { SpeedInsights } from "@vercel/speed-insights/next"
 
 export const metadata: Metadata = {
   title: {
-    default: "Communicaly | Daily English speaking practice you'll actually use",
+    default: "Communicaly | English speaking practice you'll actually enjoy",
     template: "%s | Communicaly",
   },
   description:
-    "Communicaly helps English learners sound like themselves with short audio stories, interactive prompts, and daily speaking drills that build a confident voice.",
+    "English speaking practice you’ll enjoy: listen to a short story, say what you think, and find out how you like to sound in English.",
   keywords: [
     "Communicaly",
     "daily English practice",
@@ -21,15 +21,15 @@ export const metadata: Metadata = {
   ],
   openGraph: {
     type: "website",
-    title: "Communicaly | Daily English speaking practice you'll actually use",
+    title: "Communicaly | English speaking practice you'll actually enjoy",
     description:
-      "Daily English audio stories, reflection prompts, and speaking drills to help you sound like yourself in every conversation.",
+      "Short English stories and real questions. Say what you think, out loud, and find out how you like to sound in English.",
   },
   twitter: {
     card: "summary",
-    title: "Communicaly | Daily English speaking practice you'll actually use",
+    title: "Communicaly | English speaking practice you'll actually enjoy",
     description:
-      "Daily audio reflections and interactive prompts designed to help English learners build a confident, natural voice.",
+      "Short English stories and real questions. Say what you think, out loud, and find out how you like to sound in English.",
   },
 }
 

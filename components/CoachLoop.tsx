@@ -12,7 +12,7 @@ export const COACH_OPTIONS = [
     label: "I paused a lot or lost my thread",
     change: "Plan before you speak",
     tip: "Decide your point, one reason and one example before you press record. If you lose your thread, pause on purpose, then go back to your point.",
-    link: { href: "/conversation-frameworks/prep", label: "Plan with PREP" },
+    link: { href: "/tools/frameworks/prep", label: "Plan with PREP" },
   },
   {
     id: "word",
@@ -124,6 +124,10 @@ export default function CoachLoop({ storageBase, episodeId, episodeTitle, firstT
 
   return (
     <div className="mt-6 space-y-6 border-t border-stone-200 pt-6">
+      <header>
+        <p className="font-mono text-xs tracking-widest text-[#2852d6]">CHECK &amp; TRY AGAIN</p>
+        <p className="mt-1 text-sm text-stone-600">The last step of every practice: notice what you said, choose one thing to change, then check it on your next take.</p>
+      </header>
       <section aria-label="Notice" className="space-y-3">
         <StepHeading number="01" title="Notice" cue="What did I actually say?" />
         <p className="text-sm text-stone-600">Play your first take back, or reread your words. Listen the way a friend would, then mark what you notice.</p>

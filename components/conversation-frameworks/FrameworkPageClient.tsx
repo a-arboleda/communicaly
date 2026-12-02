@@ -13,11 +13,9 @@ export default function FrameworkPageClient({ framework }: FrameworkPageClientPr
   const [stepIndex, setStepIndex] = useState(0)
   const [responses, setResponses] = useState<string[]>(() => steps.map(() => ""))
   const [reflection, setReflection] = useState("")
-  const [practiceQuestion, setPracticeQuestion] = useState(() => {
-    const questions = framework.practiceQuestions ?? []
-    if (questions.length === 0) return ""
-    return questions[Math.floor(Math.random() * questions.length)]
-  })
+  // Start on the first question so server and browser render the same text;
+  // "new question" picks a random one after that.
+  const [practiceQuestion, setPracticeQuestion] = useState(() => framework.practiceQuestions?.[0] ?? "")
 
   const isReflection = stepIndex === steps.length
   const isComplete = stepIndex === steps.length + 1
@@ -53,7 +51,7 @@ export default function FrameworkPageClient({ framework }: FrameworkPageClientPr
           </h1>
           <p className="text-sm text-gray-600 sm:text-base">{framework.subtitle}</p>
           <div className="flex flex-wrap gap-3">
-            <Link href="/conversation-frameworks" className="btn btn-ghost">
+            <Link href="/tools#frameworks" className="btn btn-ghost">
               Back to frameworks
             </Link>
           </div>
@@ -139,7 +137,7 @@ export default function FrameworkPageClient({ framework }: FrameworkPageClientPr
                   <button type="button" className="btn btn-ghost" onClick={handleReset}>
                     Try another framework
                   </button>
-                  <Link href="/conversation-frameworks#frameworks" className="btn btn-primary">
+                  <Link href="/tools#frameworks" className="btn btn-primary">
                     Choose a new situation
                   </Link>
                 </div>

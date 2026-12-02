@@ -5,7 +5,10 @@ env.allowLocalModels = false
 env.backends.onnx.wasm.numThreads = 1
 let transcriber: Promise<AutomaticSpeechRecognitionPipeline> | undefined
 
-self.onmessage = async (event: MessageEvent<{ audio?: Float32Array; prepare?: boolean }>) => {
+type Chunk = { text: string; timestamp: [number, number | null] }
+type Output = { text: string; chunks?: Chunk[] }
+
+self.onmessage = async (event: MessageEvent<{ audio?: Float32Array; prepare?: boolean; timestamps?: boolean }>) => {
   try {
     transcriber ??= pipeline("automatic-speech-recognition", "Xenova/whisper-tiny.en", {
       device: "wasm",
@@ -20,9 +23,14 @@ self.onmessage = async (event: MessageEvent<{ audio?: Float32Array; prepare?: bo
       return
     }
     self.postMessage({ type: "status", message: "Transcribing on your device…" })
-    const result = await model(event.data.audio, { chunk_length_s: 30, stride_length_s: 5, return_timestamps: false })
-    const text = (Array.isArray(result) ? result.map((part) => part.text).join(" ") : result.text).trim()
-    self.postMessage({ type: "result", text })
+    const result = await model(event.data.audio, { chunk_length_s: 30, stride_length_s: 5, return_timestamps: !!event.data.timestamps })
+    const parts = (Array.isArray(result) ? result : [result]) as unknown as Output[]
+    const text = parts.map((part) => part.text).join(" ").trim()
+    // Phrase-level timings ({ text, start, end }) when timestamps were requested.
+    const chunks = event.data.timestamps
+      ? parts.flatMap((part) => part.chunks ?? []).map((c) => ({ text: c.text, start: c.timestamp[0], end: c.timestamp[1] }))
+      : undefined
+    self.postMessage({ type: "result", text, chunks })
   } catch (error) {
     console.error("Speech model failed:", error)
     transcriber = undefined
