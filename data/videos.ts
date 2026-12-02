@@ -50,7 +50,17 @@ export const videoSeries: VideoSeries[] = [
         practice: { href: "/episodes/i-finally-did-my-laundry-29", label: "Practice with today’s story" },
         released: true,
       },
-      { number: 2, title: "Record Yourself Without Cringing", step: "Notice", tool: "Listen back like a coach: three things to listen for, one thing to change.", released: false },
+      {
+        number: 2,
+        title: "Record Yourself Without Cringing",
+        step: "Notice",
+        tool: "Listen back like a coach: three things to listen for, one thing to change.",
+        summary:
+          "Your recorded voice sounds strange because you usually hear yourself through your bones as well as the air. Listen back like a coach, not a judge: notice one thing, choose one change, and check it in a second take.",
+        thumbnail: "/images/coach/ep02-record-yourself-without-cringing.jpg",
+        pdf: { href: "/pdfs/communicaly-listen-back-like-a-coach.pdf", label: "Listening-back checklist", pages: 1 },
+        released: true,
+      },
       { number: 3, title: "When Your Mind Goes Blank", step: "Choose", tool: "The first five seconds: breathe out, buy time, start simple.", released: false },
       { number: 4, title: "Stop Translating in Your Head", step: "Choose", tool: "Say it simply first, then add one detail.", released: false },
       { number: 5, title: "Your Body Speaks First", step: "Notice", tool: "A 60-second body check before you speak.", released: false },
