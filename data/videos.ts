@@ -1,6 +1,6 @@
 // Everything from the Communicaly YouTube channel shown on /tools.
-// Add a series: append an object to `videoSeries`. Publish an episode: set `released: true`,
-// its `youtubeId` (the part after watch?v=) and, if it has one, its `pdf`.
+// Add a series: append an object to `videoSeries`. Only list episodes that are out (the series plan lives in the content repo):
+// add the episode with `released: true`, its `youtubeId` (the part after watch?v=) and, if it has one, its `pdf`.
 // Links: the series is /tools#<slug>, an episode is /tools#<slug>-ep-01.
 
 export type CoachStep = "Notice" | "Choose" | "Check" | "All three"
@@ -61,13 +61,6 @@ export const videoSeries: VideoSeries[] = [
         pdf: { href: "/pdfs/communicaly-listen-back-like-a-coach.pdf", label: "Listening-back checklist", pages: 1 },
         released: true,
       },
-      { number: 3, title: "Your Saved Words Never Show Up When You Speak?", step: "All three", tool: "Choose two or three saved expressions a week and say them out loud in your own sentences.", released: false },
-      { number: 4, title: "When Your Mind Goes Blank", step: "Choose", tool: "The first five seconds: breathe out, buy time, start simple.", released: false },
-      { number: 5, title: "Stop Translating in Your Head", step: "Choose", tool: "Say it simply first, then add one detail.", released: false },
-      { number: 6, title: "Your Body Speaks First", step: "Notice", tool: "A 60-second body check before you speak.", released: false },
-      { number: 7, title: "When You Don’t Understand Someone", step: "Choose", tool: "Ask instead of guessing: five calm ways to check meaning.", released: false },
-      { number: 8, title: "Mistakes Without Panic", step: "All three", tool: "Keep going now, fix it later with a mistake log.", released: false },
-      { number: 9, title: "Rehearse Real Conversations", step: "All three", tool: "Prepare a meeting, an interview or small talk in ten minutes.", released: false },
     ],
   },
 ]

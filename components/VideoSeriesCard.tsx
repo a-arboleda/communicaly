@@ -34,22 +34,6 @@ function ReleasedEpisode({ series, episode }: { series: VideoSeries; episode: Vi
   )
 }
 
-function UpcomingEpisode({ series, episode }: { series: VideoSeries; episode: VideoEpisode }) {
-  return (
-    <li id={episodeAnchor(series, episode)} className="scroll-mt-32 grid gap-1.5 border-b border-[#e3e7ea] py-4 sm:grid-cols-[110px_1fr_auto] sm:items-baseline sm:gap-6">
-      <span className="font-mono text-[11px] tracking-widest text-slate-400">EPISODE {pad(episode.number)}</span>
-      <span className="flex flex-col gap-0.5">
-        <strong className="font-medium text-slate-700">{episode.title}</strong>
-        <span className="text-sm text-slate-500">{episode.tool}</span>
-      </span>
-      <span className="flex items-center gap-2 justify-self-start sm:justify-self-end">
-        <span className="font-mono text-[10px] tracking-widest text-slate-400">SOON</span>
-        <StepTag step={episode.step} />
-      </span>
-    </li>
-  )
-}
-
 export default function VideoSeriesCard({ series, defaultOpen = false }: { series: VideoSeries; defaultOpen?: boolean }) {
   const [open, setOpen] = useState(defaultOpen)
   const panelId = useId()
@@ -85,7 +69,7 @@ export default function VideoSeriesCard({ series, defaultOpen = false }: { serie
           </span>
         )}
         <span className="flex min-w-0 flex-col gap-2">
-          <span className={`font-mono text-[11px] tracking-widest ${blue}`}>SERIES · {series.episodes.length} EPISODES · {released.length} OUT NOW</span>
+          <span className={`font-mono text-[11px] tracking-widest ${blue}`}>SERIES · {released.length} {released.length === 1 ? "EPISODE" : "EPISODES"}</span>
           <span id={`${series.slug}-title`} className="text-3xl font-semibold leading-tight tracking-[-0.03em] sm:text-4xl">{series.title}</span>
           <span className="text-[15px] leading-relaxed text-slate-600">{series.description}</span>
           <span className={`mt-1 inline-flex items-center gap-2 text-sm font-semibold ${blue}`}>
@@ -101,11 +85,7 @@ export default function VideoSeriesCard({ series, defaultOpen = false }: { serie
           {series.playlistUrl && <a href={series.playlistUrl} className={`text-sm font-medium ${blue} hover:underline`} target="_blank" rel="noopener noreferrer">Watch the playlist on YouTube ↗</a>}
         </div>
         <ol>
-          {series.episodes.map(episode =>
-            episode.released
-              ? <ReleasedEpisode key={episode.number} series={series} episode={episode} />
-              : <UpcomingEpisode key={episode.number} series={series} episode={episode} />,
-          )}
+          {released.map(episode => <ReleasedEpisode key={episode.number} series={series} episode={episode} />)}
         </ol>
       </div>
     </section>
