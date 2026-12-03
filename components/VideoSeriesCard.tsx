@@ -25,7 +25,7 @@ function ReleasedEpisode({ series, episode }: { series: VideoSeries; episode: Vi
             <span className="text-slate-500">▶ On YouTube soon</span>
           )}
           {episode.pdf && (
-            <a href={episode.pdf.href} download className={`font-semibold ${blue} hover:underline`}>↓ Free PDF <span className="font-normal text-slate-500">· {episode.pdf.pages} pages</span></a>
+            <a href={episode.pdf.href} download className={`font-semibold ${blue} hover:underline`}>↓ Free PDF <span className="font-normal text-slate-500">· {episode.pdf.pages} {episode.pdf.pages === 1 ? "page" : "pages"}</span></a>
           )}
         </span>
       </span>
